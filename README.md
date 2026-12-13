@@ -14,7 +14,7 @@ Add comments to any JSON file, with the comments stored **inside that JSON file*
 
 This repository is a fork of [zhangfisher/json_comments_extension](https://github.com/zhangfisher/json_comments_extension) — the `JsonComments` extension, MIT licensed, © 2023 zhangfisher. Upstream stopped receiving updates at the end of 2023, so this fork continues it with a few changes to the comment storage model.
 
-The original idea and almost all of the implementation belong to [zhangfisher](https://github.com/zhangfisher): the hover command, CodeLens rendering, JSON path traversal, file rename handling and the i18n scaffolding are still his code. This fork only reworks where comments are persisted and renames the extension identity.
+The original idea and almost all of the implementation belong to [zhangfisher](https://github.com/zhangfisher): the hover command, CodeLens rendering, JSON path traversal and the i18n scaffolding are still his code. This fork reworks where comments are persisted, renames the extension identity, and drops the file rename listener that the new storage model made unnecessary.
 
 - Upstream repository: <https://github.com/zhangfisher/json_comments_extension>
 - Upstream Marketplace page: <https://marketplace.visualstudio.com/items?itemName=wxzhang.json-comments>

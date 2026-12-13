@@ -14,7 +14,7 @@
 
 本仓库 fork 自 [zhangfisher/json_comments_extension](https://github.com/zhangfisher/json_comments_extension)（即 `JsonComments` 扩展，MIT 协议，© 2023 zhangfisher）。上游从 2023 年底起没有再更新，这个 fork 在它的基础上继续维护，主要改动了注释的存放方式。
 
-最初的思路和绝大部分实现都是 [zhangfisher](https://github.com/zhangfisher) 的工作：悬浮菜单、CodeLens 渲染、JSON path 遍历、文件更名处理、多语言脚手架都还是他的代码。这个 fork 只重做了「注释存在哪里」这一层，并换掉了扩展自身的标识。
+最初的思路和绝大部分实现都是 [zhangfisher](https://github.com/zhangfisher) 的工作：悬浮菜单、CodeLens 渲染、JSON path 遍历、多语言脚手架都还是他的代码。这个 fork 重做了「注释存在哪里」这一层，换掉了扩展自身的标识，并删掉了新存储方式下不再需要的文件更名监听。
 
 - 上游仓库：<https://github.com/zhangfisher/json_comments_extension>
 - 上游 Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=wxzhang.json-comments>
