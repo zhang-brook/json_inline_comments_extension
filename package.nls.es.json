@@ -1,6 +1,6 @@
 {
-    "jsonComments.displayName": "JsonComments",
-    "jsonComments.installTips": "Por favor, instale el complemento JsonComments para habilitar la funcionalidad de comentarios en archivos JSON, consulta: https://github.com/zhangfisher/json_comments_extension",
+    "jsonComments.displayName": "JsonInlineComments",
+    "jsonComments.installTips": "Por favor, instale el complemento JsonInlineComments para habilitar la funcionalidad de comentarios en archivos JSON, consulta: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "Agregar comentarios a archivos JSON",
     "jsonComments.saveFile.title": "Guardar comentarios en archivo:",
     "jsonComments.saveFile.description": "Guardar todos los comentarios en este archivo JSON:",

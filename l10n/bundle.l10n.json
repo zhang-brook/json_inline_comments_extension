@@ -1,5 +1,5 @@
 {
-  "Please install the JsonComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhangfisher/json_comments_extension": "Please install the JsonComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhangfisher/json_comments_extension",
+  "Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension": "Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension",
   "Add Comment": "Add Comment",
   "Edit This Comment": "Edit This Comment",
   "Delete This Comment": "Delete This Comment",

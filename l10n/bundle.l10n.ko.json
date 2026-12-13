@@ -1,5 +1,5 @@
 {
-  "Please install the JsonComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhangfisher/json_comments_extension": "JSON 파일에 주석 기능을 활성화하려면 JsonComments 플러그인을 설치하세요. 자세한 내용은 https://github.com/zhangfisher/json_comments_extension을 참조하세요",
+  "Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension": "JSON 파일에 주석 기능을 활성화하려면 JsonInlineComments 플러그인을 설치하세요. 자세한 내용은 https://github.com/zhang-brook/json_inline_comments_extension을 참조하세요",
   "Add Comment": "댓글 추가",
   "Edit This Comment": "이 댓글 편집",
   "Delete This Comment": "이 댓글 삭제",

@@ -1,6 +1,6 @@
 {
-    "jsonComments.displayName": "JsonComments",
-    "jsonComments.installTips": "JSON 파일에 주석 기능을 활성화하려면 JsonComments 플러그인을 설치하십시오. 자세한 내용은 다음을 참조하십시오: https://github.com/zhangfisher/json_comments_extension",
+    "jsonComments.displayName": "JsonInlineComments",
+    "jsonComments.installTips": "JSON 파일에 주석 기능을 활성화하려면 JsonInlineComments 플러그인을 설치하십시오. 자세한 내용은 다음을 참조하십시오: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "JSON 파일에 주석 추가",
     "jsonComments.saveFile.title": "주석을 파일에 저장:",
     "jsonComments.saveFile.description": "모든 주석을 이 JSON 파일에 저장:",
