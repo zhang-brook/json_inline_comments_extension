@@ -39,7 +39,7 @@ export class jsonCommentsCodeLensProvider implements vscode.CodeLensProvider {
 					}
 					this.codeLenses.push(new vscode.CodeLens(range, {
 						title: `$(output-view-icon)${commentsText}`,
-						command: `json-comments.editComments`,			// 点击可以修改
+						command: `jsonInlineComments.editComments`,			// 点击可以修改
 						arguments: [params]
 					}));
 					

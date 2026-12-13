@@ -1,13 +1,16 @@
 {
-  "name": "json-comments",
+  "name": "json-inline-comments",
   "displayName": "%jsonComments.displayName%",
   "description": "%jsonComments.description%",
-  "version": "0.0.4",
-  "publisher": "wxzhang",
-  "homepage": "https://github.com/zhangfisher/json_comments_extension",
+  "version": "0.1.0",
+  "publisher": "zhang-brook",
+  "homepage": "https://github.com/zhang-brook/json_inline_comments_extension",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zhangfisher/json_comments_extension"
+    "url": "https://github.com/zhang-brook/json_inline_comments_extension"
+  },
+  "bugs": {
+    "url": "https://github.com/zhang-brook/json_inline_comments_extension/issues"
   },
   "engines": {
     "vscode": "^1.80.0"
@@ -17,12 +20,13 @@
   ],
   "icon": "json.png",
   "author": {
-    "name": "wxzhang",
-    "email": "wxzhang@126.com"
+    "name": "zhang-brook",
+    "email": "codingzhang@126.com"
   },
   "keywords": [
     "json",
-    "comments"
+    "comments",
+    "inline comments"
   ],
   "activationEvents": [
     "onLanguage:json",
@@ -32,36 +36,36 @@
   "contributes": {
     "commands": [
       {
-        "command": "json-comments.addComments",
+        "command": "jsonInlineComments.addComments",
         "title": "%jsonComments.command.addComment.title%"
       },
       {
-        "command": "json-comments.clearComments",
+        "command": "jsonInlineComments.clearComments",
         "title": "%jsonComments.command.clearComments.title%"
       },
       {
-        "command": "json-comments.editComments",
+        "command": "jsonInlineComments.editComments",
         "title": "%jsonComments.command.editComments.title%"
       }
     ],
     "configuration": [
       {
-        "title": "JsonComments",
-        "description": "JsonComments extension settings",
+        "title": "JsonInlineComments",
+        "description": "JsonInlineComments extension settings",
         "properties": {
-          "json-comments.saveFile": {
+          "jsonInlineComments.saveFile": {
             "type": "string",
             "title": "%jsonComments.saveFile.title%",
             "default": "package.json",
             "description": "%jsonComments.saveFile.description%"
           },
-          "json-comments.entryKey": {
+          "jsonInlineComments.entryKey": {
             "type": "string",
             "title": "%jsonComments.entryKey.title%",
             "default": "json-comments",
             "description": "%jsonComments.entryKey.description%"
           },
-          "json-comments.enable": {
+          "jsonInlineComments.enable": {
             "type": "boolean",
             "title": "%jsonComments.enable.title%",
             "default": true,
