@@ -8,6 +8,8 @@
 
 
 import {  ExtensionContext, Hover, languages, MarkdownString,l10n  } from "vscode";
+import { getPathFromJson } from "../utils/getPathFromJson";
+import { isCommentPath } from "../utils/documentComments";
 
 
 
@@ -21,6 +23,15 @@ export function jsonKeyHover(context: ExtensionContext) {
 			}
 			// 获取 JSON 键的文本
 			const jsonKey = document.getText(jsonKeyRange);
+
+			// 注释键自身及其内部的键不提供添加注释入口
+			const jsonpath = getPathFromJson(document.getText(), {
+				line: jsonKeyRange.start.line + 1,
+				column: jsonKeyRange.start.character + 1
+			})
+			if (jsonpath && isCommentPath(jsonpath)) {
+				return;
+			}
 			
 			const cmds = [
 				`[$(keybindings-add)${l10n.t('Add Comment')}](command:jsonInlineComments.addComments?${encodeURIComponent(JSON.stringify({key:jsonKey,rang:jsonKeyRange}))})`

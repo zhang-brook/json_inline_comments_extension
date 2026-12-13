@@ -8,6 +8,7 @@ import astParser, { Location,ASTNode,ObjectNode,ArrayNode,PropertyNode,ValueNode
  
 
 export const ABORT = Symbol("abort")
+export const SKIP = Symbol("skip")           // 跳过当前节点的子节点，继续遍历兄弟节点
 
 
 interface TraverseNodeContext {
@@ -64,13 +65,21 @@ function traversePropertyNode(this: TraverseJsonContext, node: PropertyNode,cont
                 return r.length===0 ? cur : r + "."+cur
             }
         },"")
-        this.callback({
+        const result = this.callback({
             path:context.path,
             jsonpath,
             value:'value' in value ? value.value :undefined	,
             line:node.loc!.start.line,
             column:node.loc!.start.column
         })
+        if(result === ABORT){
+            context.path.pop()
+            return ABORT
+        }
+        if(result === SKIP){
+            context.path.pop()
+            return 
+        }
     }
 
 	if(traverseAST.call(this, value,context)===ABORT){
@@ -81,7 +90,7 @@ function traversePropertyNode(this: TraverseJsonContext, node: PropertyNode,cont
 }
  
 
-export type TraverseJsonCallback = (args:{path:string[],jsonpath:string,value:any,line:number,column:number})=>void
+export type TraverseJsonCallback = (args:{path:string[],jsonpath:string,value:any,line:number,column:number})=>void | typeof ABORT | typeof SKIP
 
 export interface TraverseJsonContext{
     callback:TraverseJsonCallback     

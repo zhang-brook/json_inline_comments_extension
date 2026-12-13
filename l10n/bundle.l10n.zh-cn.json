@@ -7,6 +7,7 @@
   "Select How to Handle This Comment": "选择如何操作此注释",
   "Enter Comment Content for <{0}>:": "为<{0}>输入注释内容：",
   "Enter Comment": "输入注释内容",
-  "Are you sure want to clear all comments for {0}?":"确认要清除{0}的所有注释吗？"
+  "Are you sure want to clear all comments for {0}?":"确认要清除{0}的所有注释吗？",
+  "Cannot update comments: the JSON file must be a parseable JSON object.": "无法更新注释：JSON 文件必须是可解析的 JSON 对象。"
 }
  

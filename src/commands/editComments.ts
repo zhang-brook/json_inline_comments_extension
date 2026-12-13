@@ -1,48 +1,38 @@
 /**
+ * 
  * 增加注释
  * 
  */
 import * as vscode from 'vscode';
 import { l10n } from "vscode"
-import { getJsonKeyComments } from '../utils/getJsonKeyComments';
-import { updateJsonKeyComments } from '../utils/updateJsonKeyComments';
-import { removeJsonKeyComments } from '../utils/removeJsonKeyComments';
+import { deleteJsonKeyComment, getJsonKeyComment, setJsonKeyComment } from '../utils/documentComments';
 
 export interface EditCommentsParams{
 	jsonpath:string
-	document:string
+	document:string      // 文档 uri
 }
 
 /**
- * 选择操作
+ * 编辑或删除指定注释
  */
-async function selctOperation() {
-	
-	  
-  }
-
 export function editComments(context: vscode.ExtensionContext) {
     return async ({jsonpath,document}:EditCommentsParams) => { 
-		//vscode.window.showInformationMessage('jsonpath='+jsonpath,'document='+document);
-
-	const options = [l10n.t('Edit This Comment'), l10n.t('Delete This Comment')];  
-	const selectedOption = await vscode.window.showQuickPick(options,{
-		placeHolder: l10n.t('Select Operate'),
-		title: l10n.t('Select How to Handle This Comment')
-	})
+		const doc = await vscode.workspace.openTextDocument(vscode.Uri.parse(document))
+		const options = [l10n.t('Edit This Comment'), l10n.t('Delete This Comment')];  
+		const selectedOption = await vscode.window.showQuickPick(options,{
+			placeHolder: l10n.t('Select Operate'),
+			title: l10n.t('Select How to Handle This Comment')
+		})
 	  	if (selectedOption ===options[0]) {
 			const comments =await  vscode.window.showInputBox({ 
 				prompt:l10n.t('Enter Comment Content for <{0}>:',jsonpath),
 				placeHolder: l10n.t('Enter Comment'),
-				value: getJsonKeyComments(document,jsonpath)
+				value: getJsonKeyComment(doc,jsonpath)
 			});
 			if(!comments) return
-			await updateJsonKeyComments(document,jsonpath,comments)
+			await setJsonKeyComment(doc,jsonpath,comments)
 		}else if (selectedOption === options[1]) {
-			removeJsonKeyComments(document,jsonpath)
+			await deleteJsonKeyComment(doc,jsonpath)
 		}
 	}
 }
-
-
-

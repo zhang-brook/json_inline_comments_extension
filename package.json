@@ -29,8 +29,7 @@
     "inline comments"
   ],
   "activationEvents": [
-    "onLanguage:json",
-    "onFileSystemRenameFile"
+    "onLanguage:json"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -62,7 +61,7 @@
           "jsonInlineComments.entryKey": {
             "type": "string",
             "title": "%jsonComments.entryKey.title%",
-            "default": "json-comments",
+            "default": "json-inline-comments",
             "description": "%jsonComments.entryKey.description%"
           },
           "jsonInlineComments.enable": {

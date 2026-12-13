@@ -1,11 +1,9 @@
 
-import { ExtensionContext,Position,Range,window,Selection ,l10n} from 'vscode';
+import { ExtensionContext,Position,window,l10n} from 'vscode';
 import * as vscode from 'vscode'; 
 import { getCurrentDocument } from '../utils/getCurrentDocument';
 import { getPathFromJson } from '../utils/getPathFromJson';
-import { getDocumentRelativePath } from '../utils/getDocumentRelativePath';
-import { updateJsonKeyComments } from '../utils/updateJsonKeyComments';
-import { getJsonKeyComments } from '../utils/getJsonKeyComments';
+import { getJsonKeyComment, isCommentPath, setJsonKeyComment } from '../utils/documentComments';
 
  
 export interface AddCommentsParams{
@@ -34,21 +32,18 @@ export function addComments(context: ExtensionContext) {
 			line:rang[0].line+1,
 			column:rang[0].character+1
 		})
-		if(!jsonpath) return 
+		if(!jsonpath || isCommentPath(jsonpath)) return 
 
-		const docRelPath = getDocumentRelativePath(currentDocument)!
-
-		// 2. 获取当前
+		// 2. 获取当前注释内容
 		const comments =await  vscode.window.showInputBox({ 
 			prompt: l10n.t("Enter Comment Content for <{0}>:",jsonpath),
 			placeHolder: l10n.t('Enter Comment'),
-			value: getJsonKeyComments(docRelPath,jsonpath)
+			value: getJsonKeyComment(currentDocument,jsonpath)
 		});
 		if(!comments) return
 
-		// 3. 更新注释到文件
-		await updateJsonKeyComments(docRelPath,jsonpath,comments)
+		// 3. 更新注释到当前JSON文件
+		await setJsonKeyComment(currentDocument,jsonpath,comments)
   
 	}
 }
-

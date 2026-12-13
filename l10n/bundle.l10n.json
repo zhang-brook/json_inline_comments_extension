@@ -7,5 +7,6 @@
   "Select How to Handle This Comment": "Select How to Handle This Comment",
   "Enter Comment Content for <{0}>:": "Enter Comment Content for <{0}>:",
   "Enter Comment": "Enter Comment",
-  "Are you sure want to clear all comments for {0}?": "Are you sure want to clear all comments for {0}?"
+  "Are you sure want to clear all comments for {0}?": "Are you sure want to clear all comments for {0}?",
+  "Cannot update comments: the JSON file must be a parseable JSON object.": "Cannot update comments: the JSON file must be a parseable JSON object."
 }

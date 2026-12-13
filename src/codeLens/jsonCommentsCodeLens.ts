@@ -1,10 +1,15 @@
 import * as vscode from 'vscode';
+import { l10n } from 'vscode';
 import { getConfig } from '../utils/getConfig';
 import { JsonCommentsConfigs } from '../types';
-import { getDocumentComments } from '../utils/getDocumentComments';
-import { traverseJson,ABORT } from '../utils/traverseJson';
-import { isNothing } from 'flex-tools/typecheck/isNothing';
-import { getDocumentRelativePath } from '../utils/getDocumentRelativePath';
+import { getDocumentComments, getEntryKey, isCommentPath } from '../utils/documentComments';
+import { traverseJson, SKIP } from '../utils/traverseJson';
+import { REPOSITORY_URL } from '../consts';
+
+/**
+ * 注释键存在时显示在它上方的提示
+ */
+const INSTALL_TIPS = 'Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension'
 
 /**
  * CodelensProvider
@@ -23,33 +28,44 @@ export class jsonCommentsCodeLensProvider implements vscode.CodeLensProvider {
 	}
 
 	public provideCodeLenses(document: vscode.TextDocument, token: vscode.CancellationToken): vscode.CodeLens[] | Thenable<vscode.CodeLens[]> {
-		if (getConfig<Boolean>(JsonCommentsConfigs.Enable)) {
-			this.codeLenses = [];			
-			// 读取当前文档的注释 = {[jsonpath]:comment,...,[jsonpath]:comment}
-			const comments = getDocumentComments(document)
-			// 遍历注释
-			traverseJson(document.getText(), ({jsonpath,line,column}) => {
-				if(jsonpath in comments){
-					const commentsText = comments[jsonpath]
-					if(!commentsText) return					
-					const range = new vscode.Range(new vscode.Position(line-1, column-1), new vscode.Position(line-1, column-1));
-					const params = {
-						jsonpath,
-						document:getDocumentRelativePath(document)!
-					}
-					this.codeLenses.push(new vscode.CodeLens(range, {
-						title: `$(output-view-icon)${commentsText}`,
-						command: `jsonInlineComments.editComments`,			// 点击可以修改
-						arguments: [params]
-					}));
-					
-					delete comments[jsonpath]
-				}
-				if(isNothing(comments))	return ABORT 			  
-			})	
-			return this.codeLenses;
+		if (!getConfig<Boolean>(JsonCommentsConfigs.Enable)) {
+			return [];
 		}
-		return [];
+		this.codeLenses = [];
+		const entryKey = getEntryKey()
+		// 当前文档的注释 = {[jsonpath]:comment,...,[jsonpath]:comment}
+		const comments = getDocumentComments(document)
+		let tipsLine: number | undefined
+
+		traverseJson(document.getText(), ({jsonpath,line,column}) => {
+			// 注释键本身只用来显示提示，键内部不参与注释
+			if (jsonpath === entryKey) {
+				tipsLine = line
+				return SKIP
+			}
+			if (isCommentPath(jsonpath, entryKey)) {
+				return SKIP
+			}
+			const commentsText = comments[jsonpath]
+			if (!commentsText) return
+			const position = new vscode.Position(line-1, column-1)
+			this.codeLenses.push(new vscode.CodeLens(new vscode.Range(position, position), {
+				title: `$(output-view-icon)${commentsText}`,
+				command: `jsonInlineComments.editComments`,			// 点击可以修改
+				arguments: [{ jsonpath, document: document.uri.toString() }]
+			}));
+		})
+
+		// 提示以注释的形式显示在注释键这一行的上方
+		if (tipsLine !== undefined) {
+			const position = new vscode.Position(tipsLine-1, 0)
+			this.codeLenses.push(new vscode.CodeLens(new vscode.Range(position, position), {
+				title: `$(info) ${l10n.t(INSTALL_TIPS)}`,
+				command: 'vscode.open',
+				arguments: [vscode.Uri.parse(REPOSITORY_URL)]
+			}));
+		}
+		return this.codeLenses;
 	}
 
 	public resolveCodeLens(codeLens: vscode.CodeLens, token: vscode.CancellationToken) {

@@ -3,7 +3,6 @@ import * as vscode from 'vscode';
 import registerCommands from './commands';
 import registerHovers from './hovers';
 import registerCodeLens from './codeLens';
-import registerEventListeners from './eventListeners';
 
 import * as l10n from '@vscode/l10n';
 
@@ -21,7 +20,6 @@ export function activate(context: vscode.ExtensionContext) {
 	registerCommands(context)
 	registerHovers(context)
 	registerCodeLens(context)
-	registerEventListeners(context)
 
 } 
 export function deactivate() {}
