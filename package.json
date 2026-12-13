@@ -72,6 +72,7 @@
     ]
   },
   "l10n": "./l10n",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "vscode:prepublish": "pnpm run package",
     "compile": "webpack",
