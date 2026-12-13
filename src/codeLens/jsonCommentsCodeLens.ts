@@ -37,24 +37,29 @@ export class jsonCommentsCodeLensProvider implements vscode.CodeLensProvider {
 		const comments = getDocumentComments(document)
 		let tipsLine: number | undefined
 
-		traverseJson(document.getText(), ({jsonpath,line,column}) => {
-			// 注释键本身只用来显示提示，键内部不参与注释
-			if (jsonpath === entryKey) {
-				tipsLine = line
-				return SKIP
-			}
-			if (isCommentPath(jsonpath, entryKey)) {
-				return SKIP
-			}
-			const commentsText = comments[jsonpath]
-			if (!commentsText) return
-			const position = new vscode.Position(line-1, column-1)
-			this.codeLenses.push(new vscode.CodeLens(new vscode.Range(position, position), {
-				title: `$(output-view-icon)${commentsText}`,
-				command: `jsonInlineComments.editComments`,			// 点击可以修改
-				arguments: [{ jsonpath, document: document.uri.toString() }]
-			}));
-		})
+		try {
+			traverseJson(document.getText(), ({jsonpath,line,column}) => {
+				// 注释键本身只用来显示提示，键内部不参与注释
+				if (jsonpath === entryKey) {
+					tipsLine = line
+					return SKIP
+				}
+				if (isCommentPath(jsonpath, entryKey)) {
+					return SKIP
+				}
+				const commentsText = comments[jsonpath]
+				if (!commentsText) return
+				const position = new vscode.Position(line-1, column-1)
+				this.codeLenses.push(new vscode.CodeLens(new vscode.Range(position, position), {
+					title: `$(output-view-icon)${commentsText}`,
+					command: `jsonInlineComments.editComments`,			// 点击可以修改
+					arguments: [{ jsonpath, document: document.uri.toString() }]
+				}));
+			})
+		} catch (e) {
+			// 文档正在编辑、暂时不是合法JSON时先不显示注释
+			return []
+		}
 
 		// 提示以注释的形式显示在注释键这一行的上方
 		if (tipsLine !== undefined) {

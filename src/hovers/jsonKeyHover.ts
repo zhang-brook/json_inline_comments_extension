@@ -25,10 +25,16 @@ export function jsonKeyHover(context: ExtensionContext) {
 			const jsonKey = document.getText(jsonKeyRange);
 
 			// 注释键自身及其内部的键不提供添加注释入口
-			const jsonpath = getPathFromJson(document.getText(), {
-				line: jsonKeyRange.start.line + 1,
-				column: jsonKeyRange.start.character + 1
-			})
+			let jsonpath: string | undefined
+			try {
+				jsonpath = getPathFromJson(document.getText(), {
+					line: jsonKeyRange.start.line + 1,
+					column: jsonKeyRange.start.character + 1
+				})
+			} catch (e) {
+				// 文档正在编辑、暂时不是合法JSON时不做额外判断
+				jsonpath = undefined
+			}
 			if (jsonpath && isCommentPath(jsonpath)) {
 				return;
 			}
