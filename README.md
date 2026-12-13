@@ -1,84 +1,117 @@
-# json-comments
+# JsonInlineComments
 
-[中文](./README_CN.md) | [English](./README.md) 
+[中文](./README_CN.md) | [English](./README.md)
 
-Add custom comments to any JSON file with ease.
+Add comments to any JSON file, with the comments stored **inside that JSON file**.
 
 ![](./preview.gif)
 
 ![](./preview2.gif)
 
+*(Screenshots come from the upstream project; the hover menu and CodeLens rendering are unchanged.)*
+
+## This is a fork
+
+This repository is a fork of [zhangfisher/json_comments_extension](https://github.com/zhangfisher/json_comments_extension) — the `JsonComments` extension, MIT licensed, © 2023 zhangfisher. Upstream stopped receiving updates at the end of 2023, so this fork continues it with a few changes to the comment storage model.
+
+The original idea and almost all of the implementation belong to [zhangfisher](https://github.com/zhangfisher): the hover command, CodeLens rendering, JSON path traversal, file rename handling and the i18n scaffolding are still his code. This fork only reworks where comments are persisted and renames the extension identity.
+
+- Upstream repository: <https://github.com/zhangfisher/json_comments_extension>
+- Upstream Marketplace page: <https://marketplace.visualstudio.com/items?itemName=wxzhang.json-comments>
+- This fork: <https://github.com/zhang-brook/json_inline_comments_extension>
+
+If you only need the original behaviour, or upstream becomes active again, use the upstream extension — it is the more mature project.
+
+## What this fork changes
+
+| | Upstream `JsonComments` | This fork `JsonInlineComments` |
+| --- | --- | --- |
+| Extension id | `wxzhang.json-comments` | `zhang-brook.json-inline-comments` |
+| Comment location | a shared `json-comments` section in the **workspace root** `package.json` | a `json-inline-comments` section inside the **commented JSON file itself** |
+| Comment shape | `file path` → `jsonpath` → comment (two levels) | `jsonpath` → comment (one level) |
+| Install tip | stored as a `tips` property in the JSON | rendered as a CodeLens above the `json-inline-comments` key, never persisted |
+| Settings / commands | `json-comments.*` | `jsonInlineComments.*` |
+| `saveFile` setting | supported | removed — the commented document is always the storage file |
+
+Because the extension id, the entry key, the command ids and the settings all differ, this fork can be installed alongside the upstream extension on the same machine without either one interfering with the other.
+
+Two consequences worth knowing before you install:
+
+- Writing a comment now edits the commented JSON file, so `json-inline-comments` shows up in the file and in your diffs. The rest of the file keeps its indentation and layout — comments are patched into the text, the document is not re-serialised.
+- Comments written by the upstream extension are not migrated. They stay where they are; this fork simply does not read them.
+
 ## Install
 
-Open `VSCode` extension panel, search for `JsonComments`, then install it.
+Not published on the Marketplace yet. Build a `.vsix` and install it:
 
-[Link](https://marketplace.visualstudio.com/items?itemName=wxzhang.json-comments&ssr=false#review-details)
+```bash
+pnpm install
+pnpm run package:vsix
+code --install-extension json-inline-comments-0.1.0.vsix
+```
+
+Or press <kbd>F5</kbd> in the repository to launch an Extension Development Host.
 
 ## Usage
 
-- **Add comments**
+- **Add a comment** — hover any key in a JSON file and click `Add Comment` in the tooltip, then type the comment. It is displayed as a CodeLens above the key.
 
-  Open any JSON file in your current workspace, hover over any key, and click on `+ Add Comment` in the hover tooltip. You can then input your comment, and it will be added. The comments will be displayed above the commented keys in the form of `CodeLens`.
+- **Edit or delete a comment** — click the comment text, then pick `Edit This Comment` or `Delete This Comment`.
 
-- **Remove comments**
+- **Clear all comments in the current document** — <kbd>Ctrl+Shift+P</kbd>, run `Clear All Comments`. This removes the whole `json-inline-comments` section from the file.
 
-  Simply click on the comment content and select `Remove Comment` to delete it.
+## Storage format
 
-- **Clear all comments**
+Comments are keyed by JSON path, one level deep, in the file they annotate:
 
-  Press <kbd>Ctrl+Shift+P</kbd>, type `Clear All Comments`, and select it to remove all comments in the current document.
-
-## Questions
-
-- **Where are the comment contents saved?**
-
-  By default, the comment contents are saved in the `json-comments` section of the `package.json` file in your current workspace. If you want to modify the save location, you can do so in the workspace configuration.
-
-- **How can I change the comment save location?**
-
-  Modify the `commentsFile` and `entryKey` in the workspace configuration for `json-comments`. For example:
- 
-  ```js
-  // Save comments in a file named comments.json in the current workspace
-  "json-comments": {    
-    "commentsFile": "comments.json",
-    "entryKey": ""          
+```jsonc
+{
+  "scripts": {
+    "core:sync": "download project dependencies to local",
+    "package:dedupe": "docs: https://pnpm.io/zh/cli/dedupe"
+  },
+  "json-inline-comments": {
+    "scripts.core:sync": "下载项目依赖 dll 至本地",
+    "scripts.package:dedupe": "docs: https://pnpm.io/zh/cli/dedupe"
   }
-  ```
+}
+```
 
-- **Will the comments modify the original JSON file?**
+The section is always appended to the root object. Keys inside it are skipped by the extension, so a comment cannot reference another comment.
 
-  No, all comments are by default saved in the `json-comments` section of the `package.json` file. The original JSON file remains unchanged.
+## Settings
 
-- **Will the comments be lost after committing to Git?**
-  
-  No, as long as you include the file where the comments are saved in the commit, the comments will not be lost.
+| Setting | Default | Description |
+| --- | --- | --- |
+| `jsonInlineComments.enable` | `true` | Show comments as CodeLens |
+| `jsonInlineComments.entryKey` | `json-inline-comments` | Key under which comments are stored in each JSON file |
 
-- **Can other team members see the comments?**
+## FAQ
 
-  Yes, other team members can see the comments by installing the JsonComments plugin.
+- **Does it modify the original JSON file?**
 
-- **Will the comments be lost when the JSON file is edited?**
+  Yes. That is the main difference from upstream: the comment lives in the file it belongs to, so it moves, gets copied and gets committed together with the file. If a JSON file is consumed by a strict schema validator that rejects unknown keys, do not annotate it with this extension.
 
-  The comments will not be lost as long as the JSON path of the commented key remains unchanged. JsonComments saves the comments based on the JSON path as the key.
+- **Will comments be lost when the file is edited?**
 
-- **Will moving the JSON file cause the comments to be lost?**
+  No, as long as the JSON path of the commented key does not change. Comments are keyed by JSON path, so renaming a key orphans its comment and moving a key shifts it.
 
-  No, JsonComments will automatically update the comment information when moving or renaming the JSON file to ensure that the comment information is not lost.
-  However, if you move or rename the file outside the VSCode environment, the associated comment information will be lost. In this case, you can manually modify the path in the `json-comments` section of the `package.json` file.
+- **Will comments be lost when the file is moved or renamed?**
 
-- **Why is `tsconfig.json` not supported??**
+  No. Comments travel with the file, which is why the file rename listener of the upstream extension is gone.
 
-  `tsconfig. json` is marked as JSONC format. Although the `JSONC` format also has a `JSON` extension, but it is not a standard `JSON` format and cannot be parsed use `JSON.parse`. so, it already supports comments and does not require 'jsonComment'.
-  
+- **Do other team members see the comments?**
 
+  Yes, in the raw file. Without the extension they see the `json-inline-comments` section as plain JSON; with it they see the comments as CodeLens.
 
-## Recommendations
+- **Why is `tsconfig.json` not supported?**
 
-[VoerkaI18n](https://github.com/zhangfisher/voerka-i18n) - Internationalization solution for 'Javascript/Typescript/Vue/React/Solidjs/SvelteJs/ReactNative'
+  `tsconfig.json` is JSONC. It already accepts real comments and is not parseable by `JSON.parse`, so this extension does not activate on it.
 
+## Credits
 
+Upstream `JsonComments` by [zhangfisher](https://github.com/zhangfisher), MIT License. See [LICENSE](./LICENSE) for the full text, which retains the original copyright notice.
 
+## License
 
-
-
+MIT
