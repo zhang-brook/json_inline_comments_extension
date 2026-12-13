@@ -52,12 +52,6 @@
         "title": "JsonInlineComments",
         "description": "JsonInlineComments extension settings",
         "properties": {
-          "jsonInlineComments.saveFile": {
-            "type": "string",
-            "title": "%jsonComments.saveFile.title%",
-            "default": "package.json",
-            "description": "%jsonComments.saveFile.description%"
-          },
           "jsonInlineComments.entryKey": {
             "type": "string",
             "title": "%jsonComments.entryKey.title%",

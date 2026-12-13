@@ -2,8 +2,6 @@
     "jsonComments.displayName": "JsonInlineComments",
     "jsonComments.installTips": "JSON 파일에 주석 기능을 활성화하려면 JsonInlineComments 플러그인을 설치하십시오. 자세한 내용은 다음을 참조하십시오: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "JSON 파일에 주석 추가",
-    "jsonComments.saveFile.title": "주석을 파일에 저장:",
-    "jsonComments.saveFile.description": "모든 주석을 이 JSON 파일에 저장:",
     "jsonComments.entryKey.title": "주석 저장 위치 키",
     "jsonComments.entryKey.description": "주석을 저장할 JSON 파일 내 키 이름",
     "jsonComments.enable.title": "주석 표시",

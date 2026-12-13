@@ -2,8 +2,6 @@
     "jsonComments.displayName": "JsonInlineComments",
     "jsonComments.installTips": "Пожалуйста, установите плагин JsonInlineComments, чтобы включить функцию комментирования для файлов JSON. Подробнее: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "Добавление комментариев в файлы JSON",
-    "jsonComments.saveFile.title": "Сохранить комментарии в файле:",
-    "jsonComments.saveFile.description": "Сохранить все комментарии в этом файле JSON:",
     "jsonComments.entryKey.title": "Ключ для сохранения комментариев",
     "jsonComments.entryKey.description": "Имя ключа в файле JSON, где сохраняются комментарии",
     "jsonComments.enable.title": "Показывать комментарии",

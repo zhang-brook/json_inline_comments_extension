@@ -2,8 +2,6 @@
     "jsonComments.displayName": "JsonInlineComments",
     "jsonComments.installTips": "请安装JsonInlineComments插件为JSON文件提供注释功能, 详见: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "在JSON文件中添加注释",
-    "jsonComments.saveFile.title": "注释保存文件:",
-    "jsonComments.saveFile.description": "保存所有注释到此JSON文件:",
     "jsonComments.entryKey.title": "注释保存位置键",
     "jsonComments.entryKey.description": "注释保存JSON文件中的位置键名称",
     "jsonComments.enable.title": "显示注释",
