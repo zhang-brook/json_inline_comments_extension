@@ -130,8 +130,12 @@ export function removeProperty(text: string, containerPath: string[], key: strin
  * 确保指定容器存在一个对象属性，例如把 `"json-inline-comments": {}` 建出来
  */
 export function ensureObjectProperty(text: string, key: string, indentUnit: string): string {
-	if (findObject(text, [key])) return text
-	return insertProperty(text, parseObject(text), key, '{}', indentUnit)
+	const root = parseObject(text)
+	const property = root.children.find(child => child.key.value === key)
+	if (!property) return insertProperty(text, root, key, '{}', indentUnit)
+	if (property.value.type === 'Object') return text
+	// 已有同名属性但不是对象，替换成对象，避免写出重复键
+	return text.slice(0, property.value.loc!.start.offset) + '{}' + text.slice(property.value.loc!.end.offset)
 }
 
 /**
