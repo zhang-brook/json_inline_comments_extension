@@ -1,12 +1,11 @@
 {
     "jsonComments.displayName": "JsonInlineComments",
-    "jsonComments.installTips": "Si prega di installare il plugin JsonInlineComments per abilitare la funzionalità di commento per i file JSON, vedi: https://github.com/zhang-brook/json_inline_comments_extension",
     "jsonComments.description": "Aggiungi commenti ai file JSON",
     "jsonComments.entryKey.title": "Chiave di inserimento commento",
     "jsonComments.entryKey.description": "Nome della chiave nel file JSON in cui vengono salvati i commenti",
     "jsonComments.enable.title": "Mostra commenti",
     "jsonComments.enable.description": "Indica se mostrare i commenti",
-    "jsonComments.command.addComments.title": "Aggiungi commenti",
+    "jsonComments.command.addComments.title": "Aggiungi commento nel file",
     "jsonComments.command.removeComments.title": "Rimuovi commenti",
     "jsonComments.command.editComments.title": "Modifica commenti",
     "jsonComments.command.clearComments.title": "Cancella tutti i commenti nel documento corrente"

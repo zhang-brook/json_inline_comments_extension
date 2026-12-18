@@ -8,7 +8,8 @@ Forked from [zhangfisher/json_comments_extension](https://github.com/zhangfisher
 - Changed: settings section renamed from `JsonComments` to `JsonInlineComments`
 - Changed: comments are now stored in the commented JSON file itself under `json-inline-comments`, one level keyed by JSON path; the workspace root `package.json` is no longer touched
 - Changed: comment text is patched into the file, so the rest of the document keeps its indentation, line endings and layout
-- Removed: the install tip is no longer written into the JSON as a `tips` property; it is rendered as a CodeLens above the comment key
+- Removed: the tip is no longer written into the JSON as a `tips` property; a CodeLens above the comment key describes the extension and links here instead of asking to install it
+- Changed: the hover link is labelled `Add In-File Comment` (`添加文件内注释`), so it stays distinguishable from the upstream `Add Comment` when both extensions are installed
 - Removed: file rename listener and the `onFileSystemRenameFile` activation event — comments travel with the file
 
 ## [0.0.4] - 2023-12-1

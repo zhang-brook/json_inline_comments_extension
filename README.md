@@ -29,11 +29,11 @@ If you only need the original behaviour, or upstream becomes active again, use t
 | Extension id | `wxzhang.json-comments` | `zhang-brook.json-inline-comments` |
 | Comment location | a shared `json-comments` section in the **workspace root** `package.json` | a `json-inline-comments` section inside the **commented JSON file itself** |
 | Comment shape | `file path` → `jsonpath` → comment (two levels) | `jsonpath` → comment (one level) |
-| Install tip | stored as a `tips` property in the JSON | rendered as a CodeLens above the `json-inline-comments` key, never persisted |
+| Tip line | stored as a `tips` property in the JSON | a CodeLens above the `json-inline-comments` key that describes the extension and links here, never persisted |
 | Settings / commands | `json-comments.*` | `jsonInlineComments.*` |
 | `saveFile` setting | supported | removed — the commented document is always the storage file |
 
-Because the extension id, the entry key, the command ids and the settings all differ, this fork can be installed alongside the upstream extension on the same machine without either one interfering with the other.
+Because the extension id, the entry key, the command ids and the settings all differ, this fork can be installed alongside the upstream extension on the same machine without either one interfering with the other. The tooltip link is labelled `Add In-File Comment` (upstream uses `Add Comment`), so when both extensions are installed you can tell which one you are about to click.
 
 Two consequences worth knowing before you install:
 
@@ -54,7 +54,7 @@ Or press <kbd>F5</kbd> in the repository to launch an Extension Development Host
 
 ## Usage
 
-- **Add a comment** — hover any key in a JSON file and click `Add Comment` in the tooltip, then type the comment. It is displayed as a CodeLens above the key.
+- **Add a comment** — hover any key in a JSON file and click `Add In-File Comment` in the tooltip, then type the comment. It is displayed as a CodeLens above the key.
 
 - **Edit or delete a comment** — click the comment text, then pick `Edit This Comment` or `Delete This Comment`.
 

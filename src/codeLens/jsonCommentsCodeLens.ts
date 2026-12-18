@@ -7,9 +7,12 @@ import { traverseJson, SKIP } from '../utils/traverseJson';
 import { REPOSITORY_URL } from '../consts';
 
 /**
- * 注释键存在时显示在它上方的提示
+ * 注释键存在时显示在它上方的说明
+ *
+ * 这一行只在扩展已生效时才会渲染，所以文案是介绍扩展能做什么，
+ * 而不是让用户去安装。
  */
-const INSTALL_TIPS = 'Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension'
+const TIP_TEXT = 'JsonInlineComments provides inline comments for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension'
 
 /**
  * CodelensProvider
@@ -65,7 +68,7 @@ export class jsonCommentsCodeLensProvider implements vscode.CodeLensProvider {
 		if (tipsLine !== undefined) {
 			const position = new vscode.Position(tipsLine-1, 0)
 			this.codeLenses.push(new vscode.CodeLens(new vscode.Range(position, position), {
-				title: `$(info) ${l10n.t(INSTALL_TIPS)}`,
+				title: `$(info) ${l10n.t(TIP_TEXT)}`,
 				command: 'vscode.open',
 				arguments: [vscode.Uri.parse(REPOSITORY_URL)]
 			}));

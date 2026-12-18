@@ -29,11 +29,11 @@
 | 扩展标识 | `wxzhang.json-comments` | `zhang-brook.json-inline-comments` |
 | 注释位置 | 工作区**根目录** `package.json` 里共用的 `json-comments` 段 | 被注释的 **JSON 文件自身**里的 `json-inline-comments` 段 |
 | 注释结构 | `文件路径` → `jsonpath` → 注释（两层） | `jsonpath` → 注释（一层） |
-| 安装提示 | 作为一个 `tips` 字段存在 JSON 里 | 渲染成 `json-inline-comments` 这一行上方的 CodeLens，不再落盘 |
+| 提示行 | 作为一个 `tips` 字段存在 JSON 里 | 渲染成 `json-inline-comments` 这一行上方的 CodeLens，说明扩展用途并链到本仓库，不再落盘 |
 | 配置项 / 命令 | `json-comments.*` | `jsonInlineComments.*` |
 | `saveFile` 配置 | 支持 | 移除，注释固定存在被注释的文档里 |
 
-扩展标识、入口键名、命令 id、配置节全都不同，所以本 fork 可以和上游扩展同时装在一台机器上，互不干扰。
+扩展标识、入口键名、命令 id、配置节全都不同，所以本 fork 可以和上游扩展同时装在一台机器上，互不干扰。悬停提示里的链接文案是 `Add In-File Comment`（上游是 `Add Comment`），两个扩展都装时能分清点的是哪一个。
 
 安装前需要知道两个副作用：
 
@@ -54,7 +54,7 @@ code --install-extension json-inline-comments-0.1.0.vsix
 
 ## 使用方法
 
-- **添加注释** —— 在 JSON 文件的任意键上悬停，点击提示里的 `Add Comment`，输入注释。注释会以 CodeLens 的形式显示在键的上方。
+- **添加注释** —— 在 JSON 文件的任意键上悬停，点击提示里的 `Add In-File Comment`（添加文件内注释），输入注释。注释会以 CodeLens 的形式显示在键的上方。
 
 - **编辑 / 删除注释** —— 点击注释内容，选择 `Edit This Comment` 或 `Delete This Comment`。
 

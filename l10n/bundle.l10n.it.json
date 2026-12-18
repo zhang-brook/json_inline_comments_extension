@@ -1,6 +1,6 @@
 {
-  "Please install the JsonInlineComments plugin to enable commenting functionality for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension": "Installare il plugin JsonInlineComments per abilitare la funzionalità di commento per i file JSON, vedere: https://github.com/zhang-brook/json_inline_comments_extension",
-  "Add Comment": "Aggiungi commento",
+  "JsonInlineComments provides inline comments for JSON files, see: https://github.com/zhang-brook/json_inline_comments_extension": "JsonInlineComments fornisce commenti inline per i file JSON, vedi: https://github.com/zhang-brook/json_inline_comments_extension",
+  "Add In-File Comment": "Aggiungi commento nel file",
   "Edit This Comment": "Modifica questo commento",
   "Delete This Comment": "Elimina questo commento",
   "Select Operate": "Seleziona operazione",

@@ -40,7 +40,7 @@ export function jsonKeyHover(context: ExtensionContext) {
 			}
 			
 			const cmds = [
-				`[$(keybindings-add)${l10n.t('Add Comment')}](command:jsonInlineComments.addComments?${encodeURIComponent(JSON.stringify({key:jsonKey,rang:jsonKeyRange}))})`
+				`[$(keybindings-add)${l10n.t('Add In-File Comment')}](command:jsonInlineComments.addComments?${encodeURIComponent(JSON.stringify({key:jsonKey,rang:jsonKeyRange}))})`
 			]
 
 			// 根据 JSON 键返回相应的 Hover 内容
