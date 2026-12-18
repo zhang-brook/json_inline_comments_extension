@@ -1,5 +1,10 @@
 .vscode/**
 .vscode-test/**
+.github/**
+docs/**
+scripts/**
+test/**
+.workbuddy/**
 out/**
 node_modules/**
 src/**
@@ -7,7 +12,13 @@ src/**
 .yarnrc
 webpack.config.js
 vsc-extension-quickstart.md
+pnpm-lock.yaml
+pnpm-workspace.yaml
 **/tsconfig.json
 **/.eslintrc.json
 **/*.map
 **/*.ts
+
+# README 里的图片在打包时会被替换成 GitHub 仓库 raw 地址，不需要打进 .vsix
+preview.gif
+preview2.gif

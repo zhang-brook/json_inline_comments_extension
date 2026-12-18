@@ -1,0 +1,93 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+      - 'v[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to publish (e.g. v0.1.0)
+        required: true
+        type: string
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          install: true
+          cache: true
+
+      - name: Validate tag against package version
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '$TAG' is not a release version (expected vX.Y.Z or X.Y.Z)."
+            exit 1
+          fi
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          if [[ "$VERSION" != "$PACKAGE_VERSION" ]]; then
+            echo "::error::Tag '$TAG' does not match package.json version '$PACKAGE_VERSION'."
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "VSIX=json-inline-comments-$VERSION.vsix" >> "$GITHUB_ENV"
+
+      - name: Package extension
+        run: |
+          # 依赖已经由 webpack 打进 dist，pnpm 的符号链接布局下 vsce 的依赖检查必然失败，所以跳过它
+          pnpm dlx @vscode/vsce@4 package --no-dependencies --changelog-path CHANGELOG.md
+          ls -l "$VSIX"
+
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: pnpm dlx @vscode/vsce@4 publish --packagePath "$VSIX" -p "$VSCE_PAT" --skip-duplicate
+
+      - name: Attach VSIX to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          # Release 说明取 CHANGELOG.md 里这个版本的小节，没有就退回 GitHub 自动生成的说明
+          if pnpm run changelog "$VERSION" --out release-notes.md; then
+            # 自定义说明会替换掉自动生成的正文，把 GitHub 原本会附上的对比链接补回来
+            COMPARE_LINE="$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+              -f tag_name="$TAG" --jq '.body' | grep -m1 '^\*\*Full Changelog\*\*:' || true)"
+            if [[ -n "$COMPARE_LINE" ]]; then
+              printf '\n%s\n' "$COMPARE_LINE" >> release-notes.md
+            fi
+            NOTES="--notes-file release-notes.md"
+          else
+            echo "::notice::CHANGELOG.md has no section for $VERSION, falling back to generated notes."
+            NOTES="--generate-notes"
+          fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" $NOTES --verify-tag
+          gh release upload "$TAG" "$VSIX" --clobber
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: json-inline-comments-${{ env.VERSION }}
+          path: ${{ env.VSIX }}
+          if-no-files-found: error
