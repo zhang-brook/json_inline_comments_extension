@@ -82,6 +82,7 @@
     "test": "node ./out/test/runTest.js",
     "l10n:extract": "pnpx @vscode/l10n-dev export --outDir ./l10n ./src",
     "changelog": "node scripts/changelog.mjs",
+    "icon:build": "pnpm dlx sharp-cli -i json.svg -o json.png resize 128 128",
     "release": "vsce publish patch",
     "package:vsix": "vsce package --no-dependencies"
   },

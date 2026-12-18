@@ -11,6 +11,7 @@ Forked from [zhangfisher/json_comments_extension](https://github.com/zhangfisher
 - Removed: the tip is no longer written into the JSON as a `tips` property; a CodeLens above the comment key describes the extension and links here instead of asking to install it
 - Changed: the hover link is labelled `Add In-File Comment` (`添加文件内注释`), so it stays distinguishable from the upstream `Add Comment` when both extensions are installed
 - Fixed: the add-comment command title referenced a missing nls key (`%jsonComments.command.addComment.title%`), which made `@vscode/vsce` 4 refuse to package the extension
+- Changed: replaced the upstream extension icon with a new one (a speech bubble with `JSON`, source in `json.svg`), since the Marketplace rejects icons that are too similar to an existing extension's
 - Removed: file rename listener and the `onFileSystemRenameFile` activation event — comments travel with the file
 
 ## [0.0.4] - 2023-12-1
