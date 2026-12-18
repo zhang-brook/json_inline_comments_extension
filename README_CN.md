@@ -26,7 +26,7 @@
 
 | | 上游 `JsonComments` | 本 fork `JsonInlineComments` |
 | --- | --- | --- |
-| 扩展标识 | `wxzhang.json-comments` | `zhang-brook.json-inline-comments` |
+| 扩展标识 | `wxzhang.json-comments` | `coder-xiaomo.json-inline-comments` |
 | 注释位置 | 工作区**根目录** `package.json` 里共用的 `json-comments` 段 | 被注释的 **JSON 文件自身**里的 `json-inline-comments` 段 |
 | 注释结构 | `文件路径` → `jsonpath` → 注释（两层） | `jsonpath` → 注释（一层） |
 | 提示行 | 作为一个 `tips` 字段存在 JSON 里 | 渲染成 `json-inline-comments` 这一行上方的 CodeLens，说明扩展用途并链到本仓库，不再落盘 |

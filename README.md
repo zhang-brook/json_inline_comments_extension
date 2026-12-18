@@ -26,7 +26,7 @@ If you only need the original behaviour, or upstream becomes active again, use t
 
 | | Upstream `JsonComments` | This fork `JsonInlineComments` |
 | --- | --- | --- |
-| Extension id | `wxzhang.json-comments` | `zhang-brook.json-inline-comments` |
+| Extension id | `wxzhang.json-comments` | `coder-xiaomo.json-inline-comments` |
 | Comment location | a shared `json-comments` section in the **workspace root** `package.json` | a `json-inline-comments` section inside the **commented JSON file itself** |
 | Comment shape | `file path` → `jsonpath` → comment (two levels) | `jsonpath` → comment (one level) |
 | Tip line | stored as a `tips` property in the JSON | a CodeLens above the `json-inline-comments` key that describes the extension and links here, never persisted |

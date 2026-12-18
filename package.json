@@ -3,7 +3,7 @@
   "displayName": "%jsonComments.displayName%",
   "description": "%jsonComments.description%",
   "version": "0.1.0",
-  "publisher": "zhang-brook",
+  "publisher": "coder-xiaomo",
   "homepage": "https://github.com/zhang-brook/json_inline_comments_extension",
   "repository": {
     "type": "git",
